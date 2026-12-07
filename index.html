@@ -445,5 +445,38 @@
         </a>
     </nav>
 
+    <!-- Этот скрипт делает кнопки рабочими -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        
+        // 1. Кнопка "Запустить"
+        const playBtn = document.querySelector('.btn-play');
+        playBtn.addEventListener('click', function() {
+            // Сюда вставь ссылку на свой Telegram-канал (например, https://t.me/lunaris_hub)
+            window.location.href = 'https://t.me/'; 
+        });
+
+        // 2. Нижнее меню (навигация)
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault(); // Отменяем перезагрузку страницы
+                
+                // Убираем подсветку со всех кнопок
+                navItems.forEach(nav => nav.classList.remove('active'));
+                
+                // Включаем подсветку на нажатой
+                this.classList.add('active');
+            });
+        });
+
+        // 3. Поиск (пока просто выводит текст в консоль)
+        const searchInput = document.querySelector('.search-bar input');
+        searchInput.addEventListener('input', function() {
+            console.log('Пользователь ищет: ' + this.value);
+        });
+
+    });
+            </script>
 </body>
 </html>
