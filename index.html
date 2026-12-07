@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LUNARIS | Launcher Hub</title>
+    <!-- Подключаем иконки FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #09050d;
+            --bg-gradient: radial-gradient(circle at 50% 0%, #2a0d4a 0%, #09050d 60%);
+            --card: #160d23;
+            --card-hover: #1f1230;
+            --primary: #9D00FF;
+            --primary-glow: rgba(157, 0, 255, 0.4);
+            --text: #ffffff;
+            --text-dim: #a19ba8;
+            --nav-bg: #0f0817;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg);
+            background-image: var(--bg-gradient);
+            color: var(--text);
+            padding-bottom: 80px; /* Место для нижней панели */
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Шапка */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .logo-text h1 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+        }
+
+        .logo-text p {
+            font-size: 10px;
+            color: var(--text-dim);
+        }
+
+        .header-icon {
+            color: var(--text-dim);
+            font-size: 20px;
+        }
+
+        /* Контент */
+        main {
+            padding: 0 20px;
+        }
+
+        .greeting {
+            margin: 15px 0 20px;
+        }
+
+        .greeting h2 {
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .greeting p {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-top: 5px;
+        }
+
+        /* Поиск */
+        .search-bar {
+            background-color: var(--card);
+            border-radius: 16px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .search-bar i {
+            color: var(--text-dim);
+            font-size: 16px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-dim);
+        }
+
+        /* Большая карточка (Fabric) */
+        .hero-card {
+            background: linear-gradient(145deg, #1c0f2b, #11091a);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(157, 0, 255, 0.15);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; right: -20%;
+            width: 150px; height: 150px;
+            background: var(--primary);
+            filter: blur(80px);
+            opacity: 0.3;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .hero-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #4CAF50;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-text h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .hero-text p {
+            font-size: 12px;
+            color: var(--text-dim);
+            margin-bottom: 10px;
+        }
+
+        .btn-play {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            cursor: pointer;
+        }
+
+        /* Секции */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .section-header span {
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        /* Категории */
+        .categories {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            scrollbar-width: none;
+        }
+
+        .categories::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 65px;
+        }
+
+        .cat-icon {
+            width: 55px;
+            height: 55px;
+            background-color: var(--card);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--primary);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .category-item span {
+            font-size: 11px;
+            color: var(--text-dim);
+        }
+
+        /* Популярные (Горизонтальный список) */
+        .popular-list {
+            display: flex;
+            gap: 15px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+
+        .popular-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .pop-card {
+            min-width: 130px;
+            background-color: var(--card);
+            border-radius: 16px;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pop-icon {
+            width: 100%;
+            height: 70px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+        }
+
+        .pop-card h4 {
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .pop-card .rating {
+            font-size: 11px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .rating i {
+            color: #FFD700;
+        }
+
+        /* Нижняя навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 10px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .nav-item i {
+            font-size: 20px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-icon"><i class="fas fa-moon"></i></div>
+            <div class="logo-text">
+                <h1>LUNARIS</h1>
+                <p>Minecraft Launcher Hub</p>
+            </div>
+        </div>
+        <i class="far fa-bell header-icon"></i>
+    </header>
+
+    <main>
+        <div class="greeting">
+            <h2>Привет! 👋</h2>
+            <p>Готов к новым приключениям? ⭐</p>
+        </div>
+
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Поиск лаунчеров...">
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-content">
+                <div class="hero-icon" style="background: linear-gradient(135deg, #7CB342, #388E3C);">
+                    <i class="fas fa-cube" style="color: #fff; opacity: 0.8;"></i>
+                </div>
+                <div class="hero-text">
+                    <h3>Zalith Launcher 2</h3>
+                    <p>Лучший выбор для модов!</p>
+                    <button class="btn-play"><i class="fas fa-play"></i> Запустить</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-header">
+            <h3>Категории</h3>
+            <span>Все <i class="fas fa-chevron-right" style="font-size:10px;"></i></span>
+        </div>
+        
+        <div class="categories">
+            <div class="category-item">
+                <div class="cat-icon"><i class="fas fa-puzzle-piece"></i></div>
+                <span>Моды</span>
+            </div>
+            <div class="category-item">
+                <div class="cat-icon"><i class="fas fa-bolt"></i></div>
+                <span>Оптимизация</span>
+            </div>
+            <div class="category-item">
+                <div class="cat-icon"><i class="fas fa-gamepad"></i></div>
+                <span>Скины</span>
+            </div>
+            <div class="category-item">
+                <div class="cat-icon"><i class="fas fa-box-open"></i></div>
+                <span>Ресурспаки</span>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 20px;">
+            <h3>Популярные</h3>
+            <span>Все <i class="fas fa-chevron-right" style="font-size:10px;"></i></span>
+        </div>
+
+        <div class="popular-list">
+            <div class="pop-card">
+                <div class="pop-icon" style="background: #2b1b40; color: #fff;"><i class="fab fa-java"></i></div>
+                <h4>PojavLauncher</h4>
+                <div class="rating"><i class="fas fa-star"></i> 4.8</div>
+            </div>
+            <div class="pop-card">
+                <div class="pop-icon" style="background: #1f1230; color: #9D00FF;"><i class="fas fa-flask"></i></div>
+                <h4>FCL</h4>
+                <div class="rating"><i class="fas fa-star"></i> 4.7</div>
+            </div>
+            <div class="pop-card">
+                <div class="pop-icon" style="background: #1a0b2e; color: #4CAF50;"><i class="fas fa-leaf"></i></div>
+                <h4>Amethyst</h4>
+                <div class="rating"><i class="fas fa-star"></i> 4.6</div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Нижняя панель -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Главная</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-th-large"></i>
+            <span>Каталог</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="far fa-heart"></i>
+            <span>Избранное</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-download"></i>
+            <span>Загрузки</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-cog"></i>
+            <span>Настройки</span>
+        </a>
+    </nav>
+
+</body>
+</html>
